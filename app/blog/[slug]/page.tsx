@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { client, urlFor } from "@/lib/sanity";
-import { blogPostBySlugQuery, allBlogSlugsQuery, blogPostsQuery } from "@/lib/queries";
+import { blogPostBySlugQuery, allBlogSlugsQuery, blogPostsQuery, siteSettingsQuery } from "@/lib/queries";
 
 export const revalidate = 3600;
 
@@ -32,12 +32,16 @@ function formatDate(iso: string) {
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  const [post, rawRelated] = await Promise.all([
+  const [post, rawRelated, siteSettings] = await Promise.all([
     client.fetch(blogPostBySlugQuery, { slug }),
     client.fetch(blogPostsQuery),
+    client.fetch(siteSettingsQuery),
   ]);
 
   if (!post) notFound();
+
+  const whatsappNumber = siteSettings?.whatsappNumber ?? "919876543210";
+  const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello! I'd like to inquire about hosting an event at your venues.")}`;
 
   const coverImageUrl = post.coverImage
     ? urlFor(post.coverImage).width(1600).quality(90).url()
@@ -109,6 +113,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         src={urlFor(block.asset).width(900).quality(85).url()}
                         alt={block.alt || block.caption || ""}
                         fill
+                        sizes="(max-width: 768px) 100vw, 900px"
                         className="object-cover rounded"
                       />
                     </div>
@@ -136,12 +141,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="font-playfair italic text-[#1C1A17] text-xl mb-4">
               Interested in hosting an event with us?
             </p>
-            <Link
-              href="/contact"
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block bg-[#2D5F4F] text-[#F5EFE4] font-inter font-semibold uppercase tracking-widest text-sm px-8 py-3 hover:opacity-90 transition-all duration-300"
             >
-              Get in Touch
-            </Link>
+              Chat on WhatsApp
+            </a>
           </div>
         </div>
       </section>
@@ -159,7 +166,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <Link key={p.slug} href={`/blog/${p.slug}`} className="group block">
                   <div className="bg-[#FAF7F2] overflow-hidden">
                     <div className="relative h-48 overflow-hidden">
-                      <Image src={p.coverImage} alt={p.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <Image src={p.coverImage} alt={p.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
                     <div className="p-5">
                       {p.category && (

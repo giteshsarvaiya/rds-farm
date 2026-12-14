@@ -42,6 +42,7 @@ export default async function BlogPage() {
           src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=1920&q=80"
           alt="Blog"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />
@@ -76,6 +77,7 @@ export default async function BlogPage() {
                         src={post.coverImage}
                         alt={post.title}
                         fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       {post.category && (

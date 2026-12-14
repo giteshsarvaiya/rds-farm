@@ -59,18 +59,46 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-          <p className="text-[#B8976A] uppercase tracking-[0.2em] text-sm mb-4 font-inter">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+          <p
+            style={{
+              fontFamily: "var(--font-inter), Inter, system-ui, sans-serif",
+              fontSize: "0.6875rem",
+              fontWeight: 500,
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "#B8976A",
+              marginBottom: "1.5rem",
+            }}
+          >
             {property.tagline ?? ""}
           </p>
           <h1
-            className="font-playfair italic text-[#F5EFE4] mb-6"
-            style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}
+            style={{
+              fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif",
+              fontStyle: "italic",
+              fontWeight: 400,
+              fontSize: "clamp(2.5rem, 6vw, 5rem)",
+              lineHeight: 1.15,
+              color: "#F5EFE4",
+              marginBottom: "1.5rem",
+              letterSpacing: "-0.01em",
+            }}
           >
             {property.name}
           </h1>
           {property.description && (
-            <p className="text-[#F5EFE4]/80 font-inter max-w-xl text-lg">
+            <p
+              style={{
+                fontFamily: "var(--font-inter), Inter, system-ui, sans-serif",
+                fontSize: "clamp(0.9375rem, 1.5vw, 1.125rem)",
+                fontWeight: 300,
+                color: "rgba(245,239,228,0.85)",
+                letterSpacing: "0.02em",
+                lineHeight: 1.6,
+                maxWidth: "36rem",
+              }}
+            >
               {property.description}
             </p>
           )}
@@ -141,7 +169,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
                 return (
                   <div key={room._id} className="bg-[#FAF7F2] group overflow-hidden">
                     <div className="relative h-64 overflow-hidden">
-                      <Image src={roomImage} alt={room.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <Image src={roomImage} alt={room.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
                     <div className="p-6">
                       <h3 className="font-playfair text-[#1C1A17] text-xl mb-1">{room.name}</h3>

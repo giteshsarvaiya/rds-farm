@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, Mail } from "lucide-react";
-import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 
 interface CTABannerClientProps {
   whatsappNumber: string;
@@ -107,37 +106,6 @@ export default function CTABannerClient({ whatsappNumber }: CTABannerClientProps
               Chat on WhatsApp
             </a>
 
-            <Link
-              href="/contact"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                padding: "0.875rem 2rem",
-                backgroundColor: "transparent",
-                border: "1px solid rgba(245,239,228,0.5)",
-                color: "#F5EFE4",
-                fontFamily: "var(--font-inter), Inter, system-ui, sans-serif",
-                fontSize: "0.8125rem",
-                fontWeight: 600,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                textDecoration: "none",
-                borderRadius: "2px",
-                transition: "border-color 0.3s, background-color 0.3s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "#B8976A";
-                e.currentTarget.style.backgroundColor = "rgba(184,151,106,0.12)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "rgba(245,239,228,0.5)";
-                e.currentTarget.style.backgroundColor = "transparent";
-              }}
-            >
-              <Mail size={15} />
-              Get in Touch
-            </Link>
           </div>
         </motion.div>
       </div>

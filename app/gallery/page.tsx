@@ -37,6 +37,7 @@ export default async function GalleryPage() {
           src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920&q=80"
           alt="Gallery"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />
@@ -80,6 +81,7 @@ export default async function GalleryPage() {
                         src={urlFor(img.asset).width(800).quality(80).url()}
                         alt={img.alt || img.caption || group.name}
                         fill
+                        sizes="(max-width: 640px) 50vw, 25vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>

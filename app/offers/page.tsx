@@ -46,6 +46,7 @@ export default async function OffersPage() {
           src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920&q=80"
           alt="Offers"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />
